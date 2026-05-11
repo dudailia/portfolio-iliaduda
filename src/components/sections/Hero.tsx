@@ -32,6 +32,8 @@ export function Hero() {
   return (
     <section
       id="hero"
+      role="region"
+      aria-label="Introduction"
       className="relative flex flex-col justify-between min-h-[100svh] px-5 md:px-6 overflow-hidden"
     >
       {/* Dot grid */}
@@ -119,11 +121,13 @@ export function Hero() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: D.stats }}
         className="relative z-10 max-w-7xl mx-auto w-full border-t border-[var(--border-subtle)] py-10 mb-4"
+        role="list"
       >
         <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
           {STATS.map((stat, i) => (
             <div
               key={stat.label}
+              role="listitem"
               className={`flex flex-col gap-2 px-6 py-2 ${i < STATS.length - 1 ? 'md:border-r border-[var(--border-subtle)]' : ''}`}
             >
               <div ref={counters[i].ref}>
