@@ -1,12 +1,16 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 
-export function useCountUp(target: number, duration = 1500) {
+export function useCountUp(target: number, duration = 1500, startDelay = 0) {
   const [count, setCount] = useState(0)
   const [started, setStarted] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (startDelay > 0) {
+      const timeout = setTimeout(() => setStarted(true), startDelay)
+      return () => clearTimeout(timeout)
+    }
     const el = ref.current
     if (!el) return
     const observer = new IntersectionObserver(
@@ -15,7 +19,7 @@ export function useCountUp(target: number, duration = 1500) {
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [startDelay])
 
   useEffect(() => {
     if (!started) return
