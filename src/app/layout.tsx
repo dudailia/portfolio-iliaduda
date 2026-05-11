@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Syne, DM_Sans, JetBrains_Mono } from 'next/font/google'
 import { MarketTicker } from '@/components/layout/MarketTicker'
 import { Navigation } from '@/components/layout/Navigation'
+import { ScrollProgress } from '@/components/ui/ScrollProgress'
+import { CursorDot } from '@/components/ui/CursorDot'
 import './globals.css'
 
 const syne = Syne({
@@ -46,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-[var(--bg-0)] text-[var(--text-primary)] antialiased font-sans">
+        <ScrollProgress />
+        <CursorDot />
         <MarketTicker />
         <div className="pt-7">
           <Navigation />

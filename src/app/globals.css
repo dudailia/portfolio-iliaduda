@@ -56,3 +56,8 @@ body {
 /* Focus */
 *:focus { outline: none; }
 *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Custom cursor — desktop only */
+@media (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
