@@ -30,14 +30,35 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Ilia Duda — Quantitative Finance & AI Engineering',
   description:
-    'Second-year Math & Business student at Northeastern University. Options trading infrastructure engineer at Glacier Capital. Founder of CloseBooks. Incoming co-op at State Street Global Advisors.',
+    'Mathematics & Business student at Northeastern University. Options trading infrastructure engineer. Founder of CloseBooks AI. Incoming co-op at State Street Global Advisors ($4.4T AUM). Targeting investment management and quant finance roles.',
+  keywords: [
+    'Ilia Duda',
+    'quantitative finance',
+    'AI engineering',
+    'Northeastern University',
+    'investment management',
+    'options trading',
+    'Boston',
+  ],
+  authors: [{ name: 'Ilia Duda', url: 'https://iliaduda.com' }],
+  creator: 'Ilia Duda',
   metadataBase: new URL('https://iliaduda.com'),
   openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://iliaduda.com',
+    title: 'Ilia Duda — Quantitative Finance & AI Engineering',
+    description: 'Building at the intersection of financial markets and machine intelligence.',
+    siteName: 'Ilia Duda',
+  },
+  twitter: {
+    card: 'summary_large_image',
     title: 'Ilia Duda',
     description: 'Quantitative Finance & AI Engineering',
-    url: 'https://iliaduda.com',
-    siteName: 'Ilia Duda',
-    type: 'website',
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 }
 

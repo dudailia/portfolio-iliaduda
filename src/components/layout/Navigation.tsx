@@ -67,6 +67,7 @@ export function Navigation() {
             ))}
             <a
               href="/resume.pdf"
+              download
               target="_blank"
               rel="noopener noreferrer"
               className="ml-2 px-3.5 py-1.5 text-[11px] font-mono border border-[var(--gold)] text-[var(--text-gold)] rounded-sm tracking-widest uppercase hover:bg-[var(--gold)] hover:text-[#070708] transition-all duration-200"
@@ -131,6 +132,7 @@ export function Navigation() {
               {/* Resume link */}
               <motion.a
                 href="/resume.pdf"
+                download
                 target="_blank"
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 16 }}

@@ -13,13 +13,13 @@ const BIO = [
 
 export function About() {
   return (
-    <section id="about" className="py-16 md:py-28 px-5 md:px-6">
+    <section id="about" role="region" aria-labelledby="heading-about" className="py-16 md:py-28 px-5 md:px-6">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
             <SectionLabel index="01" label="About" />
           </motion.div>
-          <motion.h2 variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-14">
+          <motion.h2 id="heading-about" variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-14">
             Background
           </motion.h2>
         </SectionReveal>
@@ -40,7 +40,7 @@ export function About() {
               >
                 <Image
                   src="/headshot.jpg"
-                  alt="Ilia Duda"
+                  alt="Ilia Duda — Quantitative Finance Engineer"
                   fill
                   className="object-cover object-top"
                   style={{

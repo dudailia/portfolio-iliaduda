@@ -8,13 +8,13 @@ import { projects } from '@/lib/data'
 
 export function Projects() {
   return (
-    <section id="projects" className="py-16 md:py-28 px-5 md:px-6">
+    <section id="projects" role="region" aria-labelledby="heading-projects" className="py-16 md:py-28 px-5 md:px-6">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
             <SectionLabel index="03" label="Projects" />
           </motion.div>
-          <motion.h2 variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-12">
+          <motion.h2 id="heading-projects" variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-12">
             Selected Work
           </motion.h2>
         </SectionReveal>

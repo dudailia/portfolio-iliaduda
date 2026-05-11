@@ -48,13 +48,13 @@ export function Skills() {
   const categories = Object.entries(skills)
 
   return (
-    <section id="skills" className="py-16 md:py-28 px-5 md:px-6 bg-[var(--bg-1)]">
+    <section id="skills" role="region" aria-labelledby="heading-skills" className="py-16 md:py-28 px-5 md:px-6 bg-[var(--bg-1)]">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
             <SectionLabel index="04" label="Skills" />
           </motion.div>
-          <motion.h2 variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-14">
+          <motion.h2 id="heading-skills" variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-14">
             Expertise
           </motion.h2>
         </SectionReveal>

@@ -15,13 +15,13 @@ export function Experience() {
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   return (
-    <section id="experience" className="py-16 md:py-28 px-5 md:px-6 bg-[var(--bg-1)]">
+    <section id="experience" role="region" aria-labelledby="heading-experience" className="py-16 md:py-28 px-5 md:px-6 bg-[var(--bg-1)]">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
             <SectionLabel index="02" label="Experience" />
           </motion.div>
-          <motion.h2 variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-16">
+          <motion.h2 id="heading-experience" variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-16">
             Work History
           </motion.h2>
         </SectionReveal>

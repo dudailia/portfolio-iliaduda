@@ -96,6 +96,7 @@ export function Hero() {
         <motion.div {...fade(D.buttons)} className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
           <a
             href="/resume.pdf"
+            download
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto text-center justify-center px-7 py-3 text-sm font-sans font-medium rounded-sm transition-all duration-200 hover:brightness-110"

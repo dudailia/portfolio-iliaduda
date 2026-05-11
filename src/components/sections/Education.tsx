@@ -7,13 +7,13 @@ import { education, certifications } from '@/lib/data'
 
 export function Education() {
   return (
-    <section id="education" className="py-16 md:py-28 px-5 md:px-6">
+    <section id="education" role="region" aria-labelledby="heading-education" className="py-16 md:py-28 px-5 md:px-6">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
             <SectionLabel index="05" label="Education" />
           </motion.div>
-          <motion.h2 variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-12">
+          <motion.h2 id="heading-education" variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-12">
             Education
           </motion.h2>
         </SectionReveal>

@@ -14,7 +14,7 @@ const CONTACT_ROWS = [
 
 export function Contact() {
   return (
-    <section id="contact" className="py-16 md:py-28 px-5 md:px-6 bg-[var(--bg-1)]">
+    <section id="contact" role="region" aria-labelledby="heading-contact" className="py-16 md:py-28 px-5 md:px-6 bg-[var(--bg-1)]">
       <div className="mx-auto max-w-3xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
@@ -24,6 +24,7 @@ export function Contact() {
 
         <AnimateIn>
           <h2
+            id="heading-contact"
             className="font-display font-extrabold text-[var(--text-primary)] mb-6 leading-tight"
             style={{ fontSize: 'clamp(28px, 5vw, 56px)' }}
           >
