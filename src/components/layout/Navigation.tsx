@@ -33,6 +33,7 @@ export function Navigation() {
   return (
     <>
       <nav
+        aria-label="Main navigation"
         className={`sticky top-7 z-40 h-14 transition-all duration-300 ${
           scrolled
             ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-0)]/80 backdrop-blur-md'
