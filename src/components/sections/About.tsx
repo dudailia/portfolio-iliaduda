@@ -13,7 +13,7 @@ const BIO = [
 
 export function About() {
   return (
-    <section id="about" className="py-28 px-6">
+    <section id="about" className="py-16 md:py-28 px-5 md:px-6">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
@@ -24,10 +24,10 @@ export function About() {
           </motion.h2>
         </SectionReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-14 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 md:gap-14 items-start">
           {/* Left: photo + info card */}
           <AnimateIn direction="left">
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 mx-auto max-w-[240px] md:max-w-none md:mx-0">
               {/* Photo container */}
               <div
                 className="relative w-full overflow-hidden"

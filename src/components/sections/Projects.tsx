@@ -8,7 +8,7 @@ import { projects } from '@/lib/data'
 
 export function Projects() {
   return (
-    <section id="projects" className="py-28 px-6">
+    <section id="projects" className="py-16 md:py-28 px-5 md:px-6">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>

@@ -48,7 +48,7 @@ export function Skills() {
   const categories = Object.entries(skills)
 
   return (
-    <section id="skills" className="py-28 px-6 bg-[var(--bg-1)]">
+    <section id="skills" className="py-16 md:py-28 px-5 md:px-6 bg-[var(--bg-1)]">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>

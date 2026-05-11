@@ -15,7 +15,7 @@ export function Experience() {
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   return (
-    <section id="experience" className="py-28 px-6 bg-[var(--bg-1)]">
+    <section id="experience" className="py-16 md:py-28 px-5 md:px-6 bg-[var(--bg-1)]">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
@@ -42,7 +42,7 @@ export function Experience() {
                   {/* Timeline dot */}
                   <div className="absolute -left-[2.875rem] top-4 w-2 h-2 rounded-full border border-[var(--gold)] bg-[var(--bg-0)] hidden md:block group-hover:bg-[var(--gold)] transition-colors duration-300" />
 
-                  <div className={`p-6 rounded-sm border transition-all duration-200 ${
+                  <div className={`p-4 md:p-7 rounded-sm border transition-all duration-200 ${
                     exp.current && exp.id === 'state-street'
                       ? 'border-[var(--border-default)] bg-[var(--bg-0)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-1)] hover:border-[var(--border-highlight)] hover:bg-[var(--bg-2)]'
