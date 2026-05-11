@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { SectionReveal, itemVariants } from '@/components/ui/SectionReveal'
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter'
 import { GoldDivider } from '@/components/ui/GoldDivider'
+import { SectionLabel } from '@/components/ui/SectionLabel'
+import { personal } from '@/lib/data'
 
 const STATS = [
   { target: 2, suffix: '+', label: 'Years Building' },
@@ -12,9 +14,9 @@ const STATS = [
 ]
 
 const BULLETS = [
+  'Incoming Investment Management Co-op at State Street Global Advisors ($4.4T AUM), supporting the Chief Investment Strategist team — July 2026.',
   'Sole engineer at Glacier Capital Systems — built the full Python quant research stack from scratch, covering 20+ instruments.',
-  'Founded CloseBooks, an AI-powered accounting automation platform (Next.js, Supabase, Claude API) in active partnership conversations with Boston-area CPA firms.',
-  'Co-founded Monito (Young Enterprise UK) — won UK National Company of the Year, advanced to European Finals.',
+  'Founded CloseBooks, an AI-powered accounting automation platform; in active partnership conversations with Boston-area CPA firms.',
 ]
 
 export function About() {
@@ -22,21 +24,20 @@ export function About() {
     <section id="about" className="py-28 px-6">
       <div className="mx-auto max-w-7xl">
         <SectionReveal>
-          <motion.p variants={itemVariants} className="font-mono text-[10px] text-[var(--text-muted)] tracking-[0.25em] mb-4 uppercase">
-            01 — About
-          </motion.p>
+          <motion.div variants={itemVariants}>
+            <SectionLabel index="01" label="About" />
+          </motion.div>
           <motion.h2 variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-14">
             Background
           </motion.h2>
         </SectionReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-16 items-start">
-          {/* Left: bio */}
           <SectionReveal className="space-y-6">
             <motion.p variants={itemVariants} className="font-sans text-base text-[var(--text-secondary)] leading-relaxed">
               I'm a Mathematics and Business Administration student at Northeastern University (Class of 2028)
-              focused on quantitative finance and full-stack engineering. I build production software that sits
-              at the intersection of complex financial systems and modern web infrastructure.
+              focused on quantitative finance and AI engineering. I build production software at the intersection
+              of complex financial systems and modern software infrastructure.
             </motion.p>
             <motion.div variants={itemVariants}>
               <GoldDivider />
@@ -53,9 +54,11 @@ export function About() {
                 </motion.li>
               ))}
             </ul>
+            <motion.p variants={itemVariants} className="font-mono text-[10px] text-[var(--text-muted)] tracking-widest uppercase pt-2">
+              {personal.seeking}
+            </motion.p>
           </SectionReveal>
 
-          {/* Right: stats grid */}
           <div className="grid grid-cols-2 gap-4">
             {STATS.map((stat, i) => (
               <SectionReveal key={i}>

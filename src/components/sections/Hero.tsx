@@ -3,8 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { GoldDivider } from '@/components/ui/GoldDivider'
+import { personal } from '@/lib/data'
 
-const ROLES = ['Quantitative Engineer', 'Full-Stack Builder', 'Founder']
+const ROLES = ['Quantitative Finance', 'AI Engineering', 'Full-Stack Builder']
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
@@ -48,7 +49,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.2 }}
           className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-[0.4em]"
         >
-          Portfolio
+          Portfolio · {personal.location}
         </motion.p>
 
         {/* Name */}
@@ -77,12 +78,10 @@ export function Hero() {
 
         <GoldDivider className="w-20 my-1" />
 
-        {/* Tagline */}
         <p className="max-w-md font-sans font-light text-base text-[var(--text-secondary)] leading-relaxed">
-          Building at the intersection of quantitative finance and modern software.
+          {personal.tagline}
         </p>
 
-        {/* CTA buttons */}
         <div className="flex gap-4 mt-3">
           <a
             href="#projects"
@@ -97,9 +96,14 @@ export function Hero() {
             Get in Touch
           </a>
         </div>
-      </motion.div>
 
-      {/* Scroll indicator */}
+        {/* Seeking badge */}
+        <div className="mt-2 px-4 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-1)] rounded-sm">
+          <span className="font-mono text-[10px] text-[var(--text-muted)] tracking-widest uppercase">
+            {personal.seeking}
+          </span>
+        </div>
+      </motion.div>
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
         animate={{ y: [0, 7, 0] }}
