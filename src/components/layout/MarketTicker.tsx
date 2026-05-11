@@ -42,11 +42,11 @@ export function MarketTicker() {
       aria-hidden="true"
     >
       <div
-        className="flex items-center gap-8 animate-ticker hover:[animation-play-state:paused] whitespace-nowrap"
+        className="flex items-center gap-5 sm:gap-8 animate-ticker hover:[animation-play-state:paused] whitespace-nowrap"
         style={{ width: 'max-content' }}
       >
         {displayItems.map((item, i) => (
-          <span key={i} className="flex items-center gap-2 font-mono text-[10px]">
+          <span key={i} className="flex items-center gap-2 font-mono text-[9px] sm:text-[10px]">
             <span className="text-[var(--text-primary)] tracking-widest font-medium">{item.symbol}</span>
             <span className="text-[var(--text-secondary)]">
               {item.prefix}{item.price}{item.suffix}

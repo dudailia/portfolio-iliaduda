@@ -32,7 +32,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex flex-col justify-between min-h-[100svh] px-6 overflow-hidden"
+      className="relative flex flex-col justify-between min-h-[100svh] px-5 md:px-6 overflow-hidden"
     >
       {/* Dot grid */}
       <div
@@ -69,7 +69,7 @@ export function Hero() {
         <motion.h1
           {...fade(D.name)}
           className="font-display font-extrabold text-[var(--text-primary)] leading-none mb-5"
-          style={{ fontSize: 'clamp(52px, 8vw, 96px)', letterSpacing: '-0.03em' }}
+          style={{ fontSize: 'clamp(40px, 10vw, 96px)', letterSpacing: '-0.03em' }}
         >
           ILIA DUDA
         </motion.h1>
@@ -93,19 +93,19 @@ export function Hero() {
         </motion.p>
 
         {/* CTAs */}
-        <motion.div {...fade(D.buttons)} className="flex flex-wrap gap-4">
+        <motion.div {...fade(D.buttons)} className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-7 py-3 text-sm font-sans font-medium rounded-sm transition-all duration-200 hover:brightness-110"
+            className="w-full sm:w-auto text-center justify-center px-7 py-3 text-sm font-sans font-medium rounded-sm transition-all duration-200 hover:brightness-110"
             style={{ backgroundColor: 'var(--gold)', color: '#070708' }}
           >
             View Resume
           </a>
           <a
             href="#contact"
-            className="px-7 py-3 border border-[var(--gold)] text-[var(--text-gold)] text-sm font-sans font-medium rounded-sm transition-all duration-200 hover:bg-[var(--bg-2)]"
+            className="w-full sm:w-auto text-center px-7 py-3 border border-[var(--gold)] text-[var(--text-gold)] text-sm font-sans font-medium rounded-sm transition-all duration-200 hover:bg-[var(--bg-2)]"
           >
             Get in Touch
           </a>
