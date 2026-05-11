@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="bg-[var(--bg-0)] text-[var(--text-primary)] antialiased font-sans">
         <MarketTicker />
-        <div className="pt-8">
+        <div className="pt-7">
           <Navigation />
           {children}
         </div>
