@@ -37,7 +37,7 @@ export function Experience() {
 
           <div className="space-y-6 md:pl-10">
             {experience.map((exp, i) => (
-              <AnimateIn key={exp.id} delay={i * 0.1} direction="left">
+              <AnimateIn key={exp.id} delay={i * 0.15} direction="right">
                 <div className="relative group">
                   {/* Timeline dot */}
                   <div className="absolute -left-[2.875rem] top-4 w-2 h-2 rounded-full border border-[var(--gold)] bg-[var(--bg-0)] hidden md:block group-hover:bg-[var(--gold)] transition-colors duration-300" />

@@ -34,12 +34,17 @@ export function Projects() {
                   backgroundOrigin: project.highlight ? 'border-box' : undefined,
                   backgroundClip: project.highlight ? 'padding-box, border-box' : undefined,
                 }}
-                onMouseEnter={e => {
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect()
+                  const x = e.clientX - rect.left
+                  const y = e.clientY - rect.top
+                  e.currentTarget.style.background = `radial-gradient(300px circle at ${x}px ${y}px, rgba(200,169,110,0.04), transparent 70%), var(--bg-1)`
                   const el = e.currentTarget
                   el.style.borderColor = 'var(--gold)'
                   el.style.boxShadow = '0 8px 32px rgba(200,169,110,0.08)'
                 }}
                 onMouseLeave={e => {
+                  e.currentTarget.style.background = 'var(--bg-1)'
                   const el = e.currentTarget
                   el.style.borderColor = 'var(--border-subtle)'
                   el.style.boxShadow = ''
