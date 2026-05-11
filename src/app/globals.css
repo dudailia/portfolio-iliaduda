@@ -34,7 +34,10 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
 
 body {
   background-color: var(--bg-0);
@@ -49,3 +52,8 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: var(--border-highlight); }
 
 ::selection { background: var(--gold-faint); color: var(--text-gold); }
+
+*:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

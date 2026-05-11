@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'Experience', id: 'experience' },
   { label: 'Projects', id: 'projects' },
   { label: 'Skills', id: 'skills' },
+  { label: 'Education', id: 'education' },
   { label: 'Contact', id: 'contact' },
 ]
 
@@ -16,7 +17,7 @@ export function Navigation() {
   const active = useActiveSection(NAV_LINKS.map(l => l.id))
 
   return (
-    <nav className="sticky top-8 z-40 h-14 border-b border-[var(--border-subtle)] bg-black/60 backdrop-blur-md">
+    <nav className="sticky top-8 z-40 h-14 border-b border-[var(--border-subtle)] bg-[var(--bg-0)]/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-6 h-full flex items-center justify-between">
         <a
           href="#"

@@ -28,7 +28,7 @@ export function MarketTicker() {
   const displayItems = [...items, ...items]
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-8 border-b border-[var(--border-subtle)] bg-[var(--bg-0)]/95 backdrop-blur-sm overflow-hidden flex items-center">
+    <div aria-hidden="true" className="fixed top-0 left-0 right-0 z-50 h-8 border-b border-[var(--border-subtle)] bg-[var(--bg-0)]/95 backdrop-blur-sm overflow-hidden flex items-center">
       <div
         className="flex items-center gap-10 animate-ticker hover:[animation-play-state:paused] whitespace-nowrap"
         style={{ width: 'max-content' }}

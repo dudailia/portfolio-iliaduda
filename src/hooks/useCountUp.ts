@@ -19,15 +19,17 @@ export function useCountUp(target: number, duration = 1500) {
 
   useEffect(() => {
     if (!started) return
+    let rafId: number
     const start = Date.now()
     const tick = () => {
       const elapsed = Date.now() - start
       const progress = Math.min(elapsed / duration, 1)
       const eased = 1 - Math.pow(1 - progress, 3)
       setCount(Math.round(eased * target))
-      if (progress < 1) requestAnimationFrame(tick)
+      if (progress < 1) rafId = requestAnimationFrame(tick)
     }
-    requestAnimationFrame(tick)
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
   }, [started, target, duration])
 
   return { count, ref }
