@@ -1,115 +1,172 @@
 'use client'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
-import { GoldDivider } from '@/components/ui/GoldDivider'
 import { personal } from '@/lib/data'
 
 const ROLES = ['Quantitative Finance', 'AI Engineering', 'Full-Stack Builder']
+
+const STATS = [
+  { value: '$4T+', label: 'Assets at Target Employer' },
+  { value: '20+',  label: 'Instruments Tracked' },
+  { value: '3',    label: 'Production Systems Built' },
+  { value: '2',    label: 'Countries, Real Finance Exp.' },
+]
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
 
   useEffect(() => {
-    const id = setInterval(() => {
-      setRoleIndex(i => (i + 1) % ROLES.length)
-    }, 2800)
+    const id = setInterval(() => setRoleIndex(i => (i + 1) % ROLES.length), 3000)
     return () => clearInterval(id)
   }, [])
 
   return (
     <section
       id="hero"
-      className="relative flex flex-col items-center justify-center min-h-[100svh] px-6 text-center overflow-hidden"
-      style={{
-        background:
-          'radial-gradient(ellipse 80% 50% at 50% 40%, rgba(200,169,110,0.05) 0%, transparent 70%), var(--bg-0)',
-      }}
+      className="relative flex flex-col justify-between min-h-[100svh] px-6 overflow-hidden"
     >
-      {/* Subtle grid overlay */}
+      {/* Dot grid background */}
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage:
-            'linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
+          backgroundImage: 'radial-gradient(circle, rgba(238,234,227,0.06) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
         }}
       />
 
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="relative flex flex-col items-center gap-5 z-10"
-      >
-        {/* Pre-title label */}
-        <motion.p
-          initial={{ opacity: 0, letterSpacing: '0.3em' }}
-          animate={{ opacity: 1, letterSpacing: '0.4em' }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-[0.4em]"
+      {/* Blurred gold ellipse bottom-left */}
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          bottom: '-200px',
+          left: '-200px',
+          width: '800px',
+          height: '800px',
+          borderRadius: '50%',
+          background: 'rgba(200, 169, 110, 0.03)',
+          filter: 'blur(120px)',
+        }}
+      />
+
+      {/* Top area — name, title, tagline, CTAs */}
+      <div className="relative z-10 flex flex-col items-start justify-center flex-1 max-w-7xl mx-auto w-full pt-16 pb-8">
+
+        {/* Availability badge */}
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center gap-2 mb-8 px-3.5 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-1)] rounded-full"
         >
-          Portfolio · {personal.location}
-        </motion.p>
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)] animate-pulse" />
+          <span className="font-mono text-[11px] text-[var(--text-secondary)] tracking-widest">
+            {personal.seeking}
+          </span>
+        </motion.div>
 
         {/* Name */}
-        <h1
-          className="font-display font-extrabold tracking-tight text-[var(--text-primary)] leading-none"
-          style={{ fontSize: 'clamp(52px, 9vw, 128px)' }}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="font-display font-extrabold text-[var(--text-primary)] leading-none mb-5"
+          style={{
+            fontSize: 'clamp(52px, 8vw, 96px)',
+            letterSpacing: '-0.03em',
+          }}
         >
           ILIA DUDA
-        </h1>
+        </motion.h1>
 
-        {/* Animated role cycling */}
-        <div className="h-6 overflow-hidden">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={roleIndex}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
-              className="font-mono text-xs tracking-[0.3em] text-[var(--text-gold)] uppercase"
-            >
-              {ROLES[roleIndex]}
-            </motion.p>
-          </AnimatePresence>
-        </div>
+        {/* Title line */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+          className="font-mono text-[var(--text-secondary)] mb-6"
+          style={{ fontSize: '13px', letterSpacing: '0.1em' }}
+        >
+          Quantitative Finance&nbsp;&nbsp;·&nbsp;&nbsp;AI Engineering&nbsp;&nbsp;·&nbsp;&nbsp;Boston, MA
+        </motion.p>
 
-        <GoldDivider className="w-20 my-1" />
-
-        <p className="max-w-md font-sans font-light text-base text-[var(--text-secondary)] leading-relaxed">
+        {/* Tagline */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
+          className="font-sans font-light text-[var(--text-secondary)] leading-relaxed mb-10"
+          style={{ fontSize: 'clamp(16px, 2.5vw, 22px)', maxWidth: '520px' }}
+        >
           {personal.tagline}
-        </p>
+        </motion.p>
 
-        <div className="flex gap-4 mt-3">
+        {/* CTA buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6, ease: 'easeOut' }}
+          className="flex flex-wrap gap-4"
+        >
           <a
-            href="#projects"
-            className="px-7 py-2.5 border border-[var(--gold)] text-[var(--text-gold)] text-sm font-sans font-medium rounded-sm transition-all duration-200 hover:bg-[var(--gold-faint)] hover:shadow-[0_0_20px_var(--gold-faint)]"
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-7 py-3 text-sm font-sans font-medium rounded-sm transition-all duration-200"
+            style={{
+              backgroundColor: 'var(--gold)',
+              color: '#070708',
+            }}
+            onMouseEnter={e => (e.currentTarget.style.filter = 'brightness(1.1)')}
+            onMouseLeave={e => (e.currentTarget.style.filter = '')}
           >
-            View Work
+            View Resume
           </a>
           <a
             href="#contact"
-            className="px-7 py-2.5 border border-[var(--border-default)] text-[var(--text-secondary)] text-sm font-sans font-medium rounded-sm transition-all duration-200 hover:border-[var(--border-highlight)] hover:text-[var(--text-primary)]"
+            className="px-7 py-3 border border-[var(--gold)] text-[var(--text-gold)] text-sm font-sans font-medium rounded-sm transition-all duration-200 hover:bg-[var(--bg-2)]"
           >
             Get in Touch
           </a>
-        </div>
+        </motion.div>
+      </div>
 
-        {/* Seeking badge */}
-        <div className="mt-2 px-4 py-1.5 border border-[var(--border-subtle)] bg-[var(--bg-1)] rounded-sm">
-          <span className="font-mono text-[10px] text-[var(--text-muted)] tracking-widest uppercase">
-            {personal.seeking}
-          </span>
+      {/* Stats row — bottom 40% */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.9 }}
+        className="relative z-10 max-w-7xl mx-auto w-full border-t border-[var(--border-subtle)] py-10 mb-4"
+      >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
+          {STATS.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`flex flex-col gap-2 px-6 py-2 ${
+                i < STATS.length - 1 ? 'md:border-r border-[var(--border-subtle)]' : ''
+              }`}
+            >
+              <span
+                className="font-display font-extrabold text-[var(--text-gold)]"
+                style={{ fontSize: 'clamp(28px, 4vw, 42px)', lineHeight: 1, letterSpacing: '-0.02em' }}
+              >
+                {stat.value}
+              </span>
+              <span className="font-sans text-xs text-[var(--text-secondary)] leading-snug">
+                {stat.label}
+              </span>
+            </div>
+          ))}
         </div>
       </motion.div>
+
+      {/* Scroll indicator — pulsing line */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-        animate={{ y: [0, 7, 0] }}
-        transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-10"
+        animate={{ opacity: [0.3, 1, 0.3] }}
+        transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
       >
-        <ChevronDown size={18} className="text-[var(--text-muted)]" />
+        <div className="w-px h-8 bg-gradient-to-b from-transparent to-[var(--text-muted)]" />
+        <div className="w-px h-2 bg-[var(--text-muted)]" />
       </motion.div>
     </section>
   )
