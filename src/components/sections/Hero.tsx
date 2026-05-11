@@ -1,11 +1,9 @@
 'use client'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { personal } from '@/lib/data'
 
-const ROLES = ['Quantitative Finance', 'AI Engineering', 'Full-Stack Builder']
-
 const STATS = [
+
   { value: '$4T+', label: 'Assets at Target Employer' },
   { value: '20+',  label: 'Instruments Tracked' },
   { value: '3',    label: 'Production Systems Built' },
@@ -13,13 +11,6 @@ const STATS = [
 ]
 
 export function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0)
-
-  useEffect(() => {
-    const id = setInterval(() => setRoleIndex(i => (i + 1) % ROLES.length), 3000)
-    return () => clearInterval(id)
-  }, [])
-
   return (
     <section
       id="hero"
