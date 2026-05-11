@@ -7,7 +7,7 @@ interface AnimateInProps {
   children: React.ReactNode
   className?: string
   delay?: number
-  direction?: 'up' | 'left' | 'none'
+  direction?: 'up' | 'left' | 'right' | 'none'
 }
 
 export function AnimateIn({ children, className, delay = 0, direction = 'up' }: AnimateInProps) {
@@ -18,7 +18,7 @@ export function AnimateIn({ children, className, delay = 0, direction = 'up' }: 
     hidden: {
       opacity: 0,
       y: direction === 'up' ? 20 : 0,
-      x: direction === 'left' ? -20 : 0,
+      x: direction === 'left' ? -40 : direction === 'right' ? 40 : 0,
     },
     visible: {
       opacity: 1,

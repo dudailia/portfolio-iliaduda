@@ -45,7 +45,7 @@ export function Contact() {
                 href={row.href}
                 target={row.href.startsWith('mailto') ? undefined : '_blank'}
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-5 border border-[var(--border-subtle)] rounded-sm transition-all duration-200 hover:bg-[var(--bg-2)] hover:border-[var(--border-highlight)]"
+                className="group relative overflow-hidden flex items-center justify-between p-5 border border-[var(--border-subtle)] rounded-sm transition-all duration-200 hover:bg-[var(--bg-2)] hover:border-[var(--border-highlight)]"
               >
                 <div className="flex items-center gap-5">
                   <span className="font-mono text-[var(--text-muted)] text-lg w-6 text-center">{row.icon}</span>
@@ -61,6 +61,10 @@ export function Contact() {
                 <ArrowRight
                   size={16}
                   className="text-[var(--text-muted)] group-hover:text-[var(--text-gold)] group-hover:translate-x-1 transition-all duration-200"
+                />
+                {/* Animated underline */}
+                <span
+                  className="absolute bottom-0 left-0 right-0 h-px bg-[var(--gold)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
                 />
               </a>
             </AnimateIn>
