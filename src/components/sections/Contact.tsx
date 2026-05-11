@@ -1,62 +1,71 @@
 'use client'
 import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { SectionReveal, itemVariants } from '@/components/ui/SectionReveal'
 import { SectionLabel } from '@/components/ui/SectionLabel'
-import { GoldDivider } from '@/components/ui/GoldDivider'
+import { AnimateIn } from '@/components/ui/AnimateIn'
 import { personal } from '@/lib/data'
+
+const CONTACT_ROWS = [
+  { label: 'Email', value: personal.email, href: `mailto:${personal.email}`, icon: '✉' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/ilia-duda', href: personal.linkedin, icon: '↗' },
+  { label: 'GitHub', value: 'github.com/dudailia', href: personal.github, icon: '↗' },
+]
 
 export function Contact() {
   return (
     <section id="contact" className="py-28 px-6 bg-[var(--bg-1)]">
-      <div className="mx-auto max-w-lg text-center">
+      <div className="mx-auto max-w-3xl">
         <SectionReveal>
           <motion.div variants={itemVariants}>
-            <SectionLabel index="06" label="Contact" className="justify-center" />
-          </motion.div>
-
-          <motion.h2 variants={itemVariants} className="font-display font-bold text-4xl text-[var(--text-primary)] mb-4">
-            Let&apos;s Work Together
-          </motion.h2>
-
-          <motion.div variants={itemVariants}>
-            <GoldDivider className="my-7" />
-          </motion.div>
-
-          <motion.p variants={itemVariants} className="text-sm text-[var(--text-secondary)] font-sans mb-8 leading-relaxed">
-            {personal.seeking}.<br />
-            Open to quant finance, fintech, and full-stack engineering roles.
-          </motion.p>
-
-          <motion.a
-            variants={itemVariants}
-            href={`mailto:${personal.email}`}
-            className="block text-lg font-display font-semibold text-[var(--text-secondary)] hover:text-[var(--text-gold)] transition-colors duration-200 mb-10 tracking-wide"
-          >
-            {personal.email}
-          </motion.a>
-
-          <motion.div variants={itemVariants} className="flex justify-center gap-8">
-            <a
-              href={personal.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-sans transition-colors duration-200"
-            >
-              <ExternalLink size={14} />
-              LinkedIn
-            </a>
-            <a
-              href={personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-sans transition-colors duration-200"
-            >
-              <ExternalLink size={14} />
-              GitHub
-            </a>
+            <SectionLabel index="06" label="Contact" />
           </motion.div>
         </SectionReveal>
+
+        <AnimateIn>
+          <h2
+            className="font-display font-extrabold text-[var(--text-primary)] mb-6 leading-tight"
+            style={{ fontSize: 'clamp(32px, 5vw, 56px)' }}
+          >
+            Let&apos;s work together.
+          </h2>
+        </AnimateIn>
+
+        <AnimateIn delay={0.1}>
+          <p className="font-sans text-base text-[var(--text-secondary)] leading-relaxed mb-14 max-w-lg">
+            I&apos;m actively seeking investment management and quantitative finance co-op roles for July–December 2026.
+            Reach out directly.
+          </p>
+        </AnimateIn>
+
+        <div className="space-y-2">
+          {CONTACT_ROWS.map((row, i) => (
+            <AnimateIn key={row.label} delay={i * 0.08}>
+              <a
+                href={row.href}
+                target={row.href.startsWith('mailto') ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between p-5 border border-[var(--border-subtle)] rounded-sm transition-all duration-200 hover:bg-[var(--bg-2)] hover:border-[var(--border-highlight)]"
+              >
+                <div className="flex items-center gap-5">
+                  <span className="font-mono text-[var(--text-muted)] text-lg w-6 text-center">{row.icon}</span>
+                  <div>
+                    <p className="font-mono text-[10px] text-[var(--text-muted)] uppercase tracking-widest mb-0.5">
+                      {row.label}
+                    </p>
+                    <p className="font-sans text-[14px] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors">
+                      {row.value}
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight
+                  size={16}
+                  className="text-[var(--text-muted)] group-hover:text-[var(--text-gold)] group-hover:translate-x-1 transition-all duration-200"
+                />
+              </a>
+            </AnimateIn>
+          ))}
+        </div>
       </div>
     </section>
   )

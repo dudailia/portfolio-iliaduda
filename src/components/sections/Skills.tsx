@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion'
 import { SectionReveal, itemVariants } from '@/components/ui/SectionReveal'
 import { SectionLabel } from '@/components/ui/SectionLabel'
+import { AnimateIn } from '@/components/ui/AnimateIn'
 import { skills } from '@/lib/data'
 
 export function Skills() {
@@ -19,25 +20,25 @@ export function Skills() {
           </motion.h2>
         </SectionReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.map(([category, items], i) => (
-            <SectionReveal key={category}>
-              <motion.div variants={itemVariants}>
-                <p className="font-mono text-[10px] text-[var(--text-gold)] tracking-[0.2em] mb-5 uppercase">
+            <AnimateIn key={category} delay={i * 0.08}>
+              <div className="p-6 border border-[var(--border-subtle)] bg-[var(--bg-0)] rounded-sm h-full">
+                <p className="font-display font-semibold text-[14px] text-[var(--text-gold)] tracking-wider uppercase mb-5">
                   {category}
                 </p>
-                <ul className="space-y-2.5">
+                <div className="flex flex-wrap gap-2">
                   {items.map(item => (
-                    <li
+                    <span
                       key={item}
-                      className="text-sm text-[var(--text-secondary)] font-sans leading-snug hover:text-[var(--text-primary)] transition-colors duration-150 cursor-default"
+                      className="px-2.5 py-1 font-mono text-[10px] text-[var(--text-secondary)] border border-[var(--border-default)] bg-[var(--bg-3)] rounded cursor-default transition-all duration-150 hover:border-[var(--gold)] hover:text-[var(--text-gold)]"
                     >
                       {item}
-                    </li>
+                    </span>
                   ))}
-                </ul>
-              </motion.div>
-            </SectionReveal>
+                </div>
+              </div>
+            </AnimateIn>
           ))}
         </div>
       </div>
