@@ -1,7 +1,9 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --bg-0: #070708;
+  --bg-0: #050507;
   --bg-1: #0C0C0F;
   --bg-2: #111116;
   --bg-3: #16161C;
@@ -20,23 +22,18 @@
   --blue-accent: #5B8DEF;
 }
 
-@theme inline {
-  --font-sans: var(--font-dm-sans), sans-serif;
-  --font-display: var(--font-syne), sans-serif;
-  --font-mono: var(--font-jetbrains), monospace;
-  --animate-ticker: ticker 35s linear infinite;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
+  line-height: 1.6;
 }
 
 body {
@@ -44,16 +41,18 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-dm-sans), sans-serif;
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-0); }
-::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--border-highlight); }
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb { background: var(--gold-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
+/* Selection */
 ::selection { background: var(--gold-faint); color: var(--text-gold); }
 
-*:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
+/* Focus */
+*:focus { outline: none; }
+*:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

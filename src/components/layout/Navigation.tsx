@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useActiveSection } from '@/hooks/useActiveSection'
 
@@ -8,20 +8,32 @@ const NAV_LINKS = [
   { label: 'Experience', id: 'experience' },
   { label: 'Projects', id: 'projects' },
   { label: 'Skills', id: 'skills' },
-  { label: 'Education', id: 'education' },
   { label: 'Contact', id: 'contact' },
 ]
 
 export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(NAV_LINKS.map(l => l.id))
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <nav className="sticky top-7 z-40 h-14 border-b border-[var(--border-subtle)] bg-[var(--bg-0)]/80 backdrop-blur-md">
+    <nav
+      className={`sticky top-7 z-40 h-14 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-0)]/80 backdrop-blur-md'
+          : 'bg-transparent'
+      }`}
+    >
       <div className="mx-auto max-w-7xl px-6 h-full flex items-center justify-between">
         <a
           href="#"
-          className="font-display font-bold text-sm tracking-[0.2em] text-[var(--text-primary)] uppercase hover:text-[var(--text-gold)] transition-colors duration-200"
+          className="font-display font-bold text-[13px] tracking-widest text-[var(--text-primary)] uppercase hover:text-[var(--text-gold)] transition-colors duration-200"
         >
           Ilia Duda
         </a>
@@ -44,6 +56,16 @@ export function Navigation() {
               )}
             </a>
           ))}
+
+          {/* Resume button */}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-2 px-3.5 py-1.5 text-[11px] font-mono border border-[var(--gold)] text-[var(--text-gold)] rounded-sm tracking-widest uppercase hover:bg-[var(--gold)] hover:text-[#070708] transition-all duration-200"
+          >
+            Resume ↓
+          </a>
         </div>
 
         {/* Mobile toggle */}
@@ -69,6 +91,14 @@ export function Navigation() {
               {link.label}
             </a>
           ))}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block px-6 py-3 text-sm font-mono text-[var(--text-gold)]"
+          >
+            Resume ↓
+          </a>
         </div>
       )}
     </nav>

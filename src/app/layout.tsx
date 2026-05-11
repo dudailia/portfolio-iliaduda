@@ -26,12 +26,13 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Ilia Duda — Quantitative Engineer & Builder',
-  description: 'Building at the intersection of quantitative finance and modern software.',
+  title: 'Ilia Duda — Quantitative Finance & AI Engineering',
+  description:
+    'Second-year Math & Business student at Northeastern University. Options trading infrastructure engineer at Glacier Capital. Founder of CloseBooks. Incoming co-op at State Street Global Advisors.',
   metadataBase: new URL('https://iliaduda.com'),
   openGraph: {
-    title: 'Ilia Duda — Quantitative Engineer & Builder',
-    description: 'Building at the intersection of quantitative finance and modern software.',
+    title: 'Ilia Duda',
+    description: 'Quantitative Finance & AI Engineering',
     url: 'https://iliaduda.com',
     siteName: 'Ilia Duda',
     type: 'website',
